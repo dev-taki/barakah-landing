@@ -44,12 +44,28 @@ body {
 .site-header {
   border-bottom: 1px solid var(--border);
   padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.site-header .header-inner {
+  justify-content: space-between;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: inherit;
 }
 
 .logo {
@@ -63,20 +79,90 @@ body {
   font-size: 1.1rem;
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover {
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-sm {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
 .hero {
-  padding: 3rem 0;
+  padding: 4rem 0;
   text-align: center;
-  background: var(--muted);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f4fbf3' stroke-width='1.5'%3E%3Cpath d='M40 2 L78 40 L40 78 L2 40 Z'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero h1 {
-  font-size: 2rem;
+  font-size: 2.1rem;
   margin-bottom: 1rem;
+  color: var(--primary-foreground);
 }
 
 .hero p {
   max-width: 640px;
   margin: 0 auto 1.5rem;
+  opacity: 0.95;
+}
+
+.btn-hero {
+  background: var(--primary-foreground);
+  color: var(--primary);
+}
+
+.section-subtitle {
+  text-align: center;
+  max-width: 640px;
+  margin: -1.25rem auto 2rem;
+  font-size: 0.95rem;
 }
 
 .features {
@@ -165,6 +251,40 @@ body {
   border: 1px solid var(--primary);
 }
 
+.quote-banner {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 3rem 0;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.quote-item {
+  margin: 0;
+  text-align: center;
+}
+
+.quote-arabic {
+  font-size: 1.35rem;
+  line-height: 2;
+  margin: 0 0 0.75rem;
+}
+
+.quote-bangla {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.quote-source {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
 #payment {
   background: var(--muted);
   padding: 3rem 0;
@@ -251,6 +371,43 @@ body {
   display: none;
 }
 
+@media (max-width: 720px) {
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 1.25rem 1rem;
+    display: none;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    width: 100%;
+    padding: 0.6rem 0;
+  }
+
+  .header-actions .btn-sm {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 480px) {
   .hero {
     padding: 2rem 0;
@@ -258,10 +415,6 @@ body {
 
   .hero h1 {
     font-size: 1.5rem;
-  }
-
-  .header-inner {
-    padding: 0 0.25rem;
   }
 
   .feature-grid {
@@ -279,16 +432,48 @@ body {
 
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 2rem 0;
-  text-align: center;
+  padding: 3rem 0 0;
   font-size: 0.9rem;
   color: var(--text);
 }
 
-.site-footer a {
-  color: var(--primary);
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
 }
 
-.site-footer p {
-  margin: 0.5rem 0 0;
+.footer-brand p {
+  margin: 0.75rem 0 0;
+}
+
+.footer-col h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
 }

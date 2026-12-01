@@ -11,14 +11,29 @@
   <meta property="og:locale" content="bn_BD" />
   <link rel="icon" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="container header-inner">
-      <img src="assets/icon-192.png" alt="বরকত বাজেট" class="logo" />
-      <span class="site-name">বরকত বাজেট</span>
+      <a href="#top" class="brand">
+        <img src="assets/icon-192.png" alt="বরকত বাজেট" class="logo" />
+        <span class="site-name">বরকত বাজেট</span>
+      </a>
+      <nav class="site-nav" id="site-nav">
+        <a href="#top">হোম</a>
+        <a href="#why">ফিচার</a>
+        <a href="#pricing">প্ল্যান</a>
+        <a href="#payment">পেমেন্ট</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#pricing">প্ল্যান দেখুন</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="মেনু" aria-expanded="false">☰</button>
+      </div>
     </div>
   </header>
 
@@ -30,12 +45,17 @@
         প্রতিটা খরচ Necessity, Need আর Want হিসেবে যাচাই করা হয়, কারণসহ। সম্পূর্ণ ফ্রি, ওপেন-সোর্স, এবং
         আপনি নিজেই চালাতে পারবেন।
       </p>
-      <a class="btn btn-primary" href="#pricing">প্ল্যান দেখুন</a>
+      <a class="btn btn-hero" href="#pricing">প্ল্যান দেখুন</a>
     </div>
   </section>
 
-  <section class="features">
-    <div class="container feature-grid">
+  <section class="features" id="why">
+    <div class="container">
+      <h2 class="section-title">কেন বরকত বাজেট ব্যবহার করবেন</h2>
+      <p class="section-subtitle">
+        ইসলামে অপব্যয় (ইসরাফ) ও কৃপণতা দুটোই নিষিদ্ধ — এর মাঝের ভারসাম্য রক্ষা করেই বরকত বাজেট আপনার পরিবারকে সাহায্য করে।
+      </p>
+      <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">🏠</div>
         <h3>পরিবার + ব্যক্তিগত লেজার</h3>
@@ -56,6 +76,22 @@
         <h3>ফ্রি ও ওপেন-সোর্স</h3>
         <p>সম্পূর্ণ ফ্রি, ওপেন-সোর্স, ইনস্টলযোগ্য ওয়েব অ্যাপ — চাইলে নিজের সার্ভারেই চালাতে পারবেন।</p>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-banner" id="quote-banner">
+    <div class="container quote-grid">
+      <blockquote class="quote-item">
+        <p class="quote-arabic" dir="rtl" lang="ar">وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا</p>
+        <p class="quote-bangla">"আর যারা ব্যয় করার সময় অপব্যয় করে না এবং কৃপণতাও করে না; বরং তাদের ব্যয় হয় এতদুভয়ের মধ্যবর্তী পরিমিত পন্থায়।"</p>
+        <p class="quote-source">— সূরা আল-ফুরকান, ২৫:৬৭</p>
+      </blockquote>
+      <blockquote class="quote-item">
+        <p class="quote-arabic" dir="rtl" lang="ar">خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ</p>
+        <p class="quote-bangla">"তোমাদের মধ্যে সর্বোত্তম সে ব্যক্তি, যে নিজ পরিবারের কাছে সর্বোত্তম।"</p>
+        <p class="quote-source">— তিরমিজি, হাদিস ৩৮৯৫</p>
+      </blockquote>
     </div>
   </section>
 
@@ -148,10 +184,32 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <a href="https://github.com/dev-taki/barakah-budget" target="_blank" rel="noopener">GitHub</a>
-      <p>যোগাযোগ: bKash/Nagad 01613922248</p>
-      <p>&copy; বরকত বাজেট</p>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="header-inner">
+          <img src="assets/icon-192.png" alt="বরকত বাজেট" class="logo" />
+          <span class="site-name">বরকত বাজেট</span>
+        </div>
+        <p>মুসলিম পরিবারের জন্য বাংলা ভাষার বাজেট অ্যাপ — হালাল ভাবে Necessity, Need ও Want বুঝে খরচ হিসাব রাখুন।</p>
+      </div>
+      <div class="footer-col">
+        <h4>লিংক</h4>
+        <a href="#why">ফিচার</a>
+        <a href="#pricing">প্ল্যান</a>
+        <a href="#payment">পেমেন্ট</a>
+      </div>
+      <div class="footer-col">
+        <h4>প্রজেক্ট</h4>
+        <a href="https://github.com/dev-taki/barakah-budget" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/dev-taki/barakah-budget/blob/main/docs/self-host.md" target="_blank" rel="noopener">নিজে Self-host করুন</a>
+      </div>
+      <div class="footer-col">
+        <h4>যোগাযোগ</h4>
+        <p>bKash/Nagad<br />01613922248</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; বরকত বাজেট — ফ্রি ও ওপেন-সোর্স</p>
     </div>
   </footer>
 </body>
