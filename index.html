@@ -111,7 +111,13 @@
         <p class="hidden-field"><label>Don't fill this out: <input name="bot-field" /></label></p>
 
         <p class="plan-display-row">নির্বাচিত প্ল্যান: <strong id="plan-display">—</strong></p>
-        <input type="hidden" id="plan-input" name="plan" value="" />
+        <label>প্ল্যান
+          <select id="plan-input" name="plan" required>
+            <option value="" disabled selected>প্ল্যান বেছে নিন</option>
+            <option value="Setup — ৳1000 (একবার)">Setup — ৳1000 (একবার)</option>
+            <option value="Cloud — ৳200/মাস">Cloud — ৳200/মাস</option>
+          </select>
+        </label>
 
         <label>নাম
           <input type="text" name="name" required />
@@ -124,6 +130,7 @@
         </label>
         <label>পেমেন্ট মাধ্যম
           <select name="payment_method" required>
+            <option value="" disabled selected>বেছে নিন</option>
             <option value="bKash">bKash</option>
             <option value="Nagad">Nagad</option>
           </select>
