@@ -45,6 +45,52 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// TODO: replace with the real Cloud Supabase project's submit-order function URL
+// once it's deployed (see barakah-budget-cloud/README.md). Until then this stays
+// a placeholder and the beacon below is skipped — Netlify Forms alone still works.
+const CLOUD_SUBMIT_ORDER_URL = 'https://YOUR-CLOUD-PROJECT-REF.supabase.co/functions/v1/submit-order';
+
+function planIdFromSelectValue(value) {
+  if (value.startsWith('Setup')) return 'setup';
+  if (value.startsWith('Cloud')) return 'cloud';
+  return null;
+}
+
+/**
+ * Fire-and-forget notice to the Cloud backend that an order was placed, so a
+ * pending order exists the moment someone submits — in addition to, never
+ * instead of, the form's own Netlify Forms submission. Uses sendBeacon so the
+ * request is still queued even as the page navigates to success.html right
+ * after; a Blob with text/plain avoids a CORS preflight sendBeacon can't wait
+ * for, while the Cloud backend's submit-order function parses the body as
+ * JSON regardless of the declared content type.
+ */
+function notifyCloudBackend(form) {
+  if (CLOUD_SUBMIT_ORDER_URL.includes('YOUR-CLOUD-PROJECT-REF')) return;
+  if (typeof navigator.sendBeacon !== 'function') return;
+
+  const data = new FormData(form);
+  const planId = planIdFromSelectValue(data.get('plan') || '');
+  if (!planId) return;
+
+  const payload = {
+    name: data.get('name') || '',
+    phone: data.get('phone') || '',
+    email: data.get('email') || null,
+    plan: planId,
+    paymentMethod: data.get('payment_method') || '',
+  };
+
+  navigator.sendBeacon(CLOUD_SUBMIT_ORDER_URL, new Blob([JSON.stringify(payload)], { type: 'text/plain' }));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const orderForm = document.querySelector('form[name="order"]');
+  if (orderForm) {
+    orderForm.addEventListener('submit', () => notifyCloudBackend(orderForm));
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('site-nav');
