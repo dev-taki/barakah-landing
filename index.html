@@ -79,5 +79,60 @@
       </div>
     </div>
   </section>
+
+  <section id="payment">
+    <div class="container">
+      <h2 class="section-title">পেমেন্ট করার নিয়ম</h2>
+      <div class="payment-box">
+        <div class="payment-method">
+          <strong>bKash</strong> ও <strong>Nagad</strong> — উভয় ক্ষেত্রেই
+        </div>
+        <div class="payment-number">01613922248</div>
+        <p class="payment-note">(Personal — Send Money করুন, Payment নয়)</p>
+        <ol class="payment-steps">
+          <li>উপরের নাম্বারে bKash/Nagad দিয়ে <strong>Send Money</strong> করুন প্ল্যানের টাকা।</li>
+          <li>Send Money করার পর যে Transaction ID (TrxID) পাবেন, সেটা মনে রাখুন।</li>
+          <li>নিচের ফর্মে আপনার তথ্য ও TrxID দিয়ে সাবমিট করুন — আমরা শীঘ্রই যোগাযোগ করব।</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="order-form">
+    <div class="container">
+      <h2 class="section-title">অর্ডার ফর্ম</h2>
+      <form name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/success.html" class="order-form">
+        <input type="hidden" name="form-name" value="order" />
+        <p class="hidden-field"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+        <p class="plan-display-row">নির্বাচিত প্ল্যান: <strong id="plan-display">—</strong></p>
+        <input type="hidden" id="plan-input" name="plan" value="" />
+
+        <label>নাম
+          <input type="text" name="name" required />
+        </label>
+        <label>ফোন নম্বর
+          <input type="tel" name="phone" required />
+        </label>
+        <label>ইমেইল (ঐচ্ছিক)
+          <input type="email" name="email" />
+        </label>
+        <label>পেমেন্ট মাধ্যম
+          <select name="payment_method" required>
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+          </select>
+        </label>
+        <label>Transaction ID
+          <input type="text" name="transaction_id" required />
+        </label>
+        <label>নোট (ঐচ্ছিক)
+          <textarea name="note"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary">সাবমিট করুন</button>
+      </form>
+    </div>
+  </section>
 </body>
 </html>
