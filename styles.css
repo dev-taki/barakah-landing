@@ -477,3 +477,65 @@ body {
 .footer-bottom p {
   margin: 0;
 }
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 46, 29, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-card {
+  position: relative;
+  background: var(--bg);
+  border-radius: 0.75rem;
+  max-width: 480px;
+  width: 100%;
+  padding: 1.5rem;
+  margin: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text);
+  padding: 0.25rem;
+}
+
+.modal-card .payment-box {
+  border: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    border-radius: 0.75rem 0.75rem 0 0;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}

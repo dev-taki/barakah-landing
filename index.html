@@ -28,7 +28,7 @@
         <a href="#top">হোম</a>
         <a href="#why">ফিচার</a>
         <a href="#pricing">প্ল্যান</a>
-        <a href="#payment">পেমেন্ট</a>
+        <a href="#" onclick="openOrderModal(); return false;">পেমেন্ট</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-primary btn-sm" href="#pricing">প্ল্যান দেখুন</a>
@@ -109,21 +109,23 @@
           <h3>Setup</h3>
           <p class="price">৳১০০০ <span>(একবার)</span></p>
           <p>আমরা আপনার জন্য একবার Supabase সেটআপ করে দেব — এরপর থেকে পুরোপুরি আপনার নিজের।</p>
-          <button type="button" class="btn btn-outline" onclick="selectPlan('Setup — ৳1000 (একবার)')">অর্ডার করুন</button>
+          <button type="button" class="btn btn-outline" onclick="openOrderModal('Setup — ৳1000 (একবার)')">অর্ডার করুন</button>
         </div>
         <div class="price-card price-card-highlight">
           <h3>Cloud</h3>
           <p class="price">৳২০০ <span>/মাস</span></p>
           <p>আমরাই hosting করি, নতুন আপডেট সব সময় আগে পাবেন — কোনো টেকনিক্যাল ঝামেলা ছাড়াই।</p>
-          <button type="button" class="btn btn-primary" onclick="selectPlan('Cloud — ৳200/মাস')">অর্ডার করুন</button>
+          <button type="button" class="btn btn-primary" onclick="openOrderModal('Cloud — ৳200/মাস')">অর্ডার করুন</button>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="payment">
-    <div class="container">
-      <h2 class="section-title">পেমেন্ট করার নিয়ম</h2>
+  <div class="modal-overlay" id="order-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <button type="button" class="modal-close" aria-label="বন্ধ করুন" onclick="closeOrderModal()">✕</button>
+      <h2 class="section-title" id="order-modal-title">পেমেন্ট ও অর্ডার</h2>
+
       <div class="payment-box">
         <div class="payment-method">
           <strong>bKash</strong> ও <strong>Nagad</strong> — উভয় ক্ষেত্রেই
@@ -136,12 +138,7 @@
           <li>নিচের ফর্মে আপনার তথ্য ও TrxID দিয়ে সাবমিট করুন — আমরা শীঘ্রই যোগাযোগ করব।</li>
         </ol>
       </div>
-    </div>
-  </section>
 
-  <section id="order-form">
-    <div class="container">
-      <h2 class="section-title">অর্ডার ফর্ম</h2>
       <form name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/success.html" class="order-form">
         <input type="hidden" name="form-name" value="order" />
         <p class="hidden-field"><label>Don't fill this out: <input name="bot-field" /></label></p>
@@ -181,7 +178,7 @@
         <button type="submit" class="btn btn-primary">সাবমিট করুন</button>
       </form>
     </div>
-  </section>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -196,7 +193,7 @@
         <h4>লিংক</h4>
         <a href="#why">ফিচার</a>
         <a href="#pricing">প্ল্যান</a>
-        <a href="#payment">পেমেন্ট</a>
+        <a href="#" onclick="openOrderModal(); return false;">পেমেন্ট</a>
       </div>
       <div class="footer-col">
         <h4>প্রজেক্ট</h4>
