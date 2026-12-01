@@ -45,10 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// TODO: replace with the real Cloud Supabase project's submit-order function URL
-// once it's deployed (see barakah-budget-cloud/README.md). Until then this stays
-// a placeholder and the beacon below is skipped — Netlify Forms alone still works.
-const CLOUD_SUBMIT_ORDER_URL = 'https://YOUR-CLOUD-PROJECT-REF.supabase.co/functions/v1/submit-order';
+const CLOUD_SUBMIT_ORDER_URL = 'https://bjedtcbpqdqqjqolgdcx.supabase.co/functions/v1/submit-order';
 
 function planIdFromSelectValue(value) {
   if (value.startsWith('Setup')) return 'setup';
